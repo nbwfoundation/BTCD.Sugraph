@@ -1,0 +1,23 @@
+{
+  "name": "subgraph",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "contracts:build": "yarn --cwd .. compile && ./scripts/extract_abis.sh",
+    "codegen": "graph codegen",
+    "build:esc-staging": "graph build --network esc-staging",
+    "build:esc-dev": "graph build --network esc-dev",
+    "build:pgp-prod": "graph build --network pgp-prod",
+    "create-local": "graph create --node http://localhost:8020/ btcd",
+    "remove-local": "graph remove --node http://localhost:8020/ btcd",
+    "deploy-local": "graph deploy --node http://localhost:8020/ --ipfs http://localhost:5001 btcd"
+  },
+  "devDependencies": {
+    "npm-run-all": "^4.1.5",
+    "matchstick-as": "0.5.0"
+  },
+  "dependencies": {
+    "@graphprotocol/graph-cli": "^0.68.4",
+    "@graphprotocol/graph-ts": "^0.33.0"
+  }
+}

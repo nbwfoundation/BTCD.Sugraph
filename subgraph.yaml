@@ -1,0 +1,81 @@
+specVersion: 0.0.4
+repository: https://github.com/BTCNBW/btc_nbw_contracts/subgraph
+schema:
+  file: ./schema.graphql
+dataSources:
+  - name: LoanContract
+    kind: ethereum/contract
+    network: esc-dev
+    source:
+      abi: LoanContract
+      address: "0xe714a54e05E5253C63398CEc7109BE830B548201"
+      startBlock: 35699014
+    mapping:
+      file: ./src/handlers/LoanContract.ts
+      language: wasm/assemblyscript
+      kind: ethereum/events
+      apiVersion: 0.0.6
+      entities:
+        - Order
+        - User
+        - Transaction
+        - OrderChange
+      abis:
+        - name: LoanContract
+          file: ./src/abis/LoanContract.json
+      eventHandlers:
+        - event: OrderCreated(indexed address,indexed uint8,uint256,address,uint256)
+          handler: handleOrderCreated
+  - name: StakingFactory
+    kind: ethereum/contract
+    network: esc-dev
+    source:
+      abi: StakingFactoryContract
+      address: "0xbF769e9B03D308FaCE5414F4706FE935d0aB9AE9"
+      startBlock: 35699014
+    mapping:
+      file: ./src/handlers/StakingFactory.ts
+      language: wasm/assemblyscript
+      kind: ethereum/events
+      apiVersion: 0.0.6
+      entities:
+        - StakingContract
+      abis:
+        - name: StakingFactoryContract
+          file: ./src/abis/StakingFactory.json
+      eventHandlers:
+        - event: StakingContractCreated(indexed address,address)
+          handler: handleStakingContractCreated
+templates:
+  - name: Order
+    kind: ethereum/contract
+    network: esc-dev
+    source:
+      abi: Order
+    mapping:
+      file: ./src/handlers/Order.ts
+      language: wasm/assemblyscript
+      kind: ethereum/events
+      apiVersion: 0.0.6
+      entities:
+        - Order
+      abis:
+        - name: Order
+          file: ./src/abis/Order.json
+      eventHandlers:
+        - event: OrderClosed()
+          handler: handleOrderClosed
+        - event: RepaymentMade(uint256,uint256,bytes,bytes)
+          handler: handleRepaymentMade
+        - event: OrderTaken(string,string,uint256,uint256)
+          handler: handleOrderTaken
+        - event: ArbitrationRequested(indexed bytes32,bytes,address,address)
+          handler: handleArbitrationRequested
+        - event: BorrowerBTCTransferProofSubmitted(uint256,uint8)
+          handler: handleBorrowerBtcTransferProofSubmitted
+        - event: LenderBTCTransferProofSubmitted(bytes32,uint8)
+          handler: handleLenderBtcTransferProofSubmitted
+        - event: BorrowSuccessful()
+          handler: handleBorrowSuccessful
+        - event: TimeoutRepaymentMade(indexed address,indexed address,string)
+          handler: handleTimeoutRepaymentMade

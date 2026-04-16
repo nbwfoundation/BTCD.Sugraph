@@ -1,0 +1,72 @@
+{
+  "esc-prod": {
+    "LoanContract": {
+      "address": "0x611913fA0da991b9950d46d3B607d50bbF709E08",
+      "startBlock": 31460558
+    },
+    "StakingFactory": {
+      "address": "0x573D5bC46E82073Dd476D0e7339cdB069A0F724B",
+      "startBlock": 31461404
+    }
+  },
+  "esc-dev": {
+    "LoanContract": {
+      "address": "0xe714a54e05E5253C63398CEc7109BE830B548201",
+      "startBlock": 35699014
+    },
+    "StakingFactory": {
+      "address": "0xbF769e9B03D308FaCE5414F4706FE935d0aB9AE9",
+      "startBlock": 35699014
+    }
+  },
+  "esc-staging": {
+    "LoanContract": {
+      "address": "0xe714a54e05E5253C63398CEc7109BE830B548201",
+      "startBlock": 31320810
+    },
+    "StakingFactory": {
+      "address": "0xbF769e9B03D308FaCE5414F4706FE935d0aB9AE9",
+      "startBlock": 31390567
+    }
+  },
+  "eco-staging": {
+    "LoanContract": {
+      "address": "0xB932A221855ca54d6979Ff71ED4Cb0A8C4fb3797",
+      "startBlock": 1526805
+    },
+    "StakingFactory": {
+      "address": "0xb2867289f4cbbE2B1bf72e0839a64bA59105F76C",
+      "startBlock": 1526874
+    }
+  },
+  "esc-testnet": {
+    "LoanContract": {
+      "address": "0x45679eD4f33Ed1Edb6A4E8075b4300C4169bBf1c",
+      "startBlock": 23921387
+    },
+    "StakingFactory": {
+      "address": "0x0000000000000000000000000000000000000000",
+      "startBlock": 0
+    }
+  },
+  "eco-prod": {
+    "LoanContract": {
+      "address": "0xB932A221855ca54d6979Ff71ED4Cb0A8C4fb3797",
+      "startBlock": 1525953
+    },
+    "StakingFactory": {
+      "address": "0xb2867289f4cbbE2B1bf72e0839a64bA59105F76C",
+      "startBlock": 1525953
+    }
+  },
+  "pgp-prod": {
+    "LoanContract": {
+      "address": "0x5cD194C9d34e5B9b7A0E5cBC64C93c1c9277891e",
+      "startBlock": 13329
+    },
+    "StakingFactory": {
+      "address": "0xaB5f3Fc4F4Db4B912818C2bF2abd9c2Cbee04A36",
+      "startBlock": 13329
+    }
+  }
+}
