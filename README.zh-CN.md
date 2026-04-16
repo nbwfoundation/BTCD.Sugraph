@@ -4,10 +4,10 @@
 
 - `git clone git@github.com:graphprotocol/graph-node.git`
 - `cd graph-node/docker`
-- 编辑 `docker-compose`，使 ESC 节点生效：`ethereum: 'pgp-prod:https://api.elastos.io/pgp'`
+- 编辑 `docker-compose.yml`， 配置连接pgp链api：`ethereum: 'pgp-prod:https://api.elastos.io/pgp'`
 - 启动本地节点：`docker-compose up`
 
-## 将子图部署到 Graph 节点
+## 将Subgraph部署到 Graph 节点
 
 `git clone https://github.com/nbwfoundation/BTCD.Subgraph/`
 
